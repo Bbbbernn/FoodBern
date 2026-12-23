@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <title>FoodBern</title>
   <base href="/">
+  <!--
+    Sempre in versione chiara. Il meta "light dark" serve a Samsung Internet: il sito dichiara di gestire da solo
+    il tema scuro e il browser non applica il suo filtro. La regola "only light" tiene poi tutto chiaro, anche in Chrome.
+    Sta qui e non solo in styles.css per non vedere un lampo scuro all'apertura.
+  -->
+  <meta name="color-scheme" content="light dark">
+  <style>:root { color-scheme: only light; background: #ffffff; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Il menù della settimana e la lista della spesa di casa.">
   <meta name="robots" content="noindex">
@@ -13,6 +20,6 @@
   <link rel="manifest" href="foodbern.webmanifest">
 </head>
 <body>
-  <app-root></app-root>
+<app-root></app-root>
 </body>
 </html>
