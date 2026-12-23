@@ -42,9 +42,9 @@ function componi(settimane: number, p: Preferenze, seme: number, indice?: number
 const piatti = (m: Menu) => Object.values(m).flatMap((g) => [g.pranzo!.ricetta!, g.cena!.ricetta!]);
 
 describe('Ricettario', () => {
-  it('ha 150 ricette con id unici e ingredienti esistenti', () => {
-    expect(RICETTE.length).toBe(150);
-    expect(new Set(RICETTE.map((r) => r.id)).size).toBe(150);
+  it('ha 250 ricette con id unici e ingredienti esistenti', () => {
+    expect(RICETTE.length).toBe(250);
+    expect(new Set(RICETTE.map((r) => r.id)).size).toBe(250);
     for (const r of RICETTE) for (const v of r.ingredienti) expect(INGREDIENTI[v.id], `${r.id}: ${v.id}`).toBeDefined();
   });
   it('usa davvero ogni apparecchio', () => {
