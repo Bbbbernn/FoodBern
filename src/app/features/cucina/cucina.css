@@ -1,0 +1,39 @@
+/* Il colore dice a che punto sei anche da lontano: verde prepari, rosso cuoci, bianco completi. */
+.cucina { --campo: var(--verde); --sopra: #fff; --velo: rgb(255 255 255 / 0.3); --premi: rgb(0 0 0 / 0.2); display: grid; grid-template-rows: auto auto 1fr auto; min-height: 100dvh; background: var(--campo); color: var(--sopra); touch-action: pan-y; transition: background-color 0.45s, color 0.3s; }
+.cuoci { --campo: var(--rosso); }
+.completa { --campo: var(--bianco); --sopra: var(--inchiostro); --velo: var(--riga); --premi: var(--marmo); }
+.cucina > * { width: 100%; max-width: 720px; margin-inline: auto; }
+
+header { display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 10px 14px; }
+header p { font: condensed 720 1.25rem/1 var(--carattere); }
+header .tondo, header .testuale { background: var(--premi); color: inherit; }
+header .testuale { padding: 6px 16px; border-radius: var(--tondo); }
+.avanzamento { display: flex; gap: 4px; padding: 4px 16px; }
+.avanzamento span { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(var(--sopra), var(--sopra)) no-repeat 0 / 0% 100%, var(--velo); transition: background-size 0.45s var(--rapida); }
+.avanzamento .fatto, .avanzamento .ora { background-size: 100% 100%, auto; }
+
+section { display: grid; align-content: center; gap: 14px; padding: 16px 20px 80px; animation: arriva 0.42s var(--rapida); }
+section.torna { animation-name: ritorna; }
+@keyframes arriva { from { opacity: 0; transform: translateX(64px); } }
+@keyframes ritorna { from { opacity: 0; transform: translateX(-64px); } }
+.scena { width: min(46vw, 24dvh, 220px); margin-bottom: 6px; }
+.scena app-metodo { padding: 17%; border-radius: 50%; background: #fff; }
+.scena app-piatto { animation: posa 0.7s var(--molla); }
+@keyframes posa { from { transform: rotate(-60deg) scale(0.7); } }
+.fase { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.testo { font: semi-condensed 620 clamp(1.55rem, 6.9vw, 2.2rem)/1.16 var(--carattere); letter-spacing: -0.008em; }
+.sveglia { justify-self: start; min-height: 58px; margin-top: 6px; background: #fff; color: var(--rosso); font-size: 1.15rem; }
+.completa .sveglia { background: var(--rosso); color: #fff; }
+.fine { justify-items: center; text-align: center; }
+.fine app-piatto { width: min(84vw, 44dvh, 380px); animation: posa 0.9s var(--molla); }
+.fine h1 { font-size: clamp(3.6rem, 19vw, 6rem); line-height: 0.85; color: var(--verde); }
+.fine p { font-size: 1.1rem; }
+
+footer { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
+footer .bottone { min-height: 64px; background: var(--premi); color: inherit; font-size: 1.2rem; }
+footer .bottone.pieno { background: #fff; color: var(--campo); }
+.completa footer .bottone.pieno { background: var(--verde); color: #fff; }
+
+ul { margin-top: 12px; border-top: 2px solid var(--inchiostro); }
+li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--riga); line-height: 1.25; }
+li strong { white-space: nowrap; font: condensed 720 1.25rem/1 var(--carattere); }

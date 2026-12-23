@@ -1,0 +1,52 @@
+<div class="scegli" [class.sera]="momento() === 'cena'">
+  <header>
+    <a class="tondo" routerLink="/" aria-label="Torna al menù"><app-icona nome="chiudi" /></a>
+    <div class="spazio">
+      <p>{{ titolo() }}</p>
+      <h1>{{ piatto() ? 'E di contorno?' : 'Cosa vi va?' }}</h1>
+    </div>
+    @if (serie()) { <p class="conta" [attr.aria-label]="decisi().fatti + ' pasti decisi su ' + decisi().tutti"><strong>{{ decisi().fatti }}</strong> di {{ decisi().tutti }}</p> }
+  </header>
+  @if (piatto(); as p) { <p class="ora">Con {{ p.nome }}</p> }
+  @else if (attuale(); as a) { <p class="ora">In menù ora: {{ a.nome }}</p> }
+
+  @if (proposte().length) {
+    <div class="mazzo" (pointerdown)="prendi($event)" (pointermove)="trascina($event)" (pointerup)="lascia($event)" (pointercancel)="lascia($event)" (click)="ferma($event)">
+      @for (r of proposte(); track giro() + r.id; let i = $index) {
+        <article [attr.data-id]="r.id" [class.cima]="posto(r) === 0" [class.via]="posto(r) < 0" [style.--posto]="posto(r)" [style.--n]="i" [attr.inert]="posto(r) === 0 ? null : ''">
+          <div class="carta">
+            <div class="tessera" [appMattonella]="r.cucina"><app-piatto [ricetta]="r" [vivo]="posto(r) === 0" /></div>
+            <div class="testo">
+              <h2>{{ r.nome }}</h2>
+              <p>{{ r.descrizione }}</p>
+              <p class="dati"><strong>{{ tempo(r) }}</strong>@if (r.cucina !== 'italiana') {, cucina {{ cucine[r.cucina].toLowerCase() }}}@if (r.completo) {, piatto unico}</p>
+              <a class="testuale" draggable="false" [routerLink]="['/ricette', r.id]" [queryParams]="{ data: data(), momento: momento(), secondo: secondo(), serie: serie(), prova: 1 }">Guarda la ricetta<app-icona nome="avanti" /></a>
+            </div>
+          </div>
+          <span class="timbro si" aria-hidden="true">Sì</span>
+          <span class="timbro no" aria-hidden="true">No</span>
+        </article>
+      }
+    </div>
+    <p class="nascosto" aria-live="polite">{{ inCima()?.nome }}</p>
+
+    <div class="comandi">
+      <button type="button" class="voto no" (click)="decidi(false)" [attr.aria-label]="'No a ' + inCima()?.nome"><app-icona nome="chiudi" /></button>
+      <div class="trio">
+        @for (r of proposte(); track giro() + r.id) {
+          <button type="button" (click)="riporta(r)" [class.scartato]="posto(r) < 0" [attr.aria-pressed]="posto(r) === 0" [attr.aria-label]="'Mostra ' + r.nome"><app-piatto [ricetta]="r" /></button>
+        }
+      </div>
+      <button type="button" class="voto si" (click)="decidi(true)" [attr.aria-label]="'Scegli ' + inCima()?.nome"><app-icona nome="spunta" /></button>
+    </div>
+  } @else {
+    <div class="niente"><h2>Non resta nessun piatto</h2><p>Con le preferenze di ora sono tutti esclusi.</p><a class="bottone" routerLink="/preferenze">Rivedi le preferenze</a></div>
+  }
+
+  <footer>
+    <button type="button" (click)="altre()"><app-icona nome="cambia" />Altre tre</button>
+    <a routerLink="/ricette" [queryParams]="{ data: data(), momento: momento(), secondo: secondo(), serie: serie() }"><app-icona nome="cerca" />Cerca</a>
+    @if (piatto()) { <button type="button" (click)="senzaContorno()"><app-icona nome="salta" />Senza contorno</button> }
+    @else { <button type="button" (click)="fuoriCasa()"><app-icona nome="salta" />Fuori casa</button> }
+  </footer>
+</div>

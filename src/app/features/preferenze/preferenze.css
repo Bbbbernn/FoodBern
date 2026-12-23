@@ -1,0 +1,7 @@
+h1 + p { margin-top: 10px; }
+section { display: grid; gap: 16px; margin-top: 30px; padding-top: 22px; border-top: 2px solid var(--inchiostro); }
+section .bottone { justify-self: start; }
+dialog { gap: 16px; }
+dialog[open] { display: grid; }
+dialog .bottone { padding-inline: 12px; }
+.pericolo, .pericolo:hover { background: var(--rosso) !important; }

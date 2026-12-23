@@ -1,0 +1,33 @@
+<div class="pagina">
+  @if (perPasto()) {
+    <p class="riga"><a class="tondo" [routerLink]="['/scegli', data(), momento()]" [queryParams]="{ secondo: secondo(), serie: serie() }" aria-label="Torna alle proposte"><app-icona nome="indietro" /></a><strong>{{ perPasto() }}</strong></p>
+  }
+  <h1>Ricette</h1>
+  <label class="cerca"><app-icona nome="cerca" /><input type="search" class="campo" placeholder="Nome o ingrediente" aria-label="Cerca per nome o ingrediente" [value]="f.testo()" (input)="cerca($event)" /></label>
+
+  <div class="filtri" role="group" aria-label="Filtri">
+    @for (p of portate; track p.id) { <button type="button" class="scelta" [attr.aria-pressed]="f.portata() === p.id" (click)="filtra(f.portata, p.id)">{{ p.nome }}</button> }
+    <button type="button" class="scelta" [attr.aria-pressed]="f.veloci()" (click)="f.veloci.set(!f.veloci())">Entro 30 min</button>
+    @for (c of idCucine; track c) { <button type="button" class="scelta" [attr.aria-pressed]="f.cucina() === c" (click)="filtra(f.cucina, c)">{{ cucine[c] }}</button> }
+  </div>
+
+  <div class="riga conto">
+    <p class="tenue spazio" aria-live="polite">{{ trovate().length === 1 ? 'Una ricetta' : trovate().length + ' ricette' }}</p>
+    <label class="riga"><input type="checkbox" [checked]="f.tutte()" (change)="f.tutte.set(!f.tutte())" /><span class="leva"></span>Anche le non adatte</label>
+  </div>
+
+  <div class="griglia">
+    @for (r of visibili(); track r.id) {
+      <a [routerLink]="['/ricette', r.id]" [queryParams]="parametri()" [class.no]="!ok(r)">
+        <div class="tessera" [appMattonella]="r.cucina"><app-piatto [ricetta]="r" /></div>
+        <h3>{{ r.nome }}</h3>
+        <p class="tenue piccolo">{{ ok(r) ? tempo(r) : 'Non adatta a voi' }}</p>
+      </a>
+    } @empty {
+      <p class="nota">Nessuna ricetta con questi filtri. Prova con un solo ingrediente, oppure togli un filtro.</p>
+    }
+  </div>
+  @if (visibili().length < trovate().length) {
+    <button type="button" class="bottone largo mostra" (click)="altre()">Mostra altre ricette</button>
+  }
+</div>

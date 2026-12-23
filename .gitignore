@@ -1,0 +1,7 @@
+/dist
+/node_modules
+/.angular
+/.vercel
+.idea/
+.DS_Store
+npm-debug.log

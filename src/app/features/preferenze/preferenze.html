@@ -1,0 +1,30 @@
+<div class="pagina stretta">
+  <h1>Preferenze</h1>
+  <p class="tenue">Ogni modifica vale dalle prossime proposte. I piatti già in menù restano.</p>
+
+  <section>
+    <div class="riga"><h2 class="spazio">Persone a tavola</h2>
+      <app-contatore etichetta="persone a tavola" [valore]="archivio.pref().persone" (valoreChange)="archivio.aggiornaPref({ persone: $event })" /></div>
+  </section>
+  <section><h2>Con cosa cucinate</h2><app-campo-metodi />
+    @if (!archivio.pref().metodi.length) { <p class="nota attenzione">Senza apparecchi restano solo le insalate: scegline almeno uno.</p> }
+  </section>
+  <section><h2>Cosa non mangiate</h2><app-campo-esclusioni /></section>
+  <section><h2>Cucine dal mondo e tempi</h2><app-campo-cucine /></section>
+  <section id="dispensa"><h2>Sempre in casa</h2><p class="tenue">Non finiscono nella lista della spesa.</p><app-campo-dispensa /></section>
+
+  <section>
+    <h2>Dati</h2>
+    <p class="tenue">Menù e preferenze sono salvati solo su questo telefono. Aggiungi FoodBern alla schermata Home per non perderli.</p>
+    <button type="button" class="bottone" (click)="conferma.showModal()">Cancella tutto e ricomincia</button>
+  </section>
+</div>
+
+<dialog #conferma aria-labelledby="t-canc">
+  <h2 id="t-canc">Cancellare tutto?</h2>
+  <p>Perderai menù, lista della spesa e preferenze. Non si può annullare.</p>
+  <div class="riga">
+    <button type="button" class="bottone spazio" (click)="conferma.close()">Tieni i dati</button>
+    <button type="button" class="bottone pieno pericolo spazio" (click)="ricomincia()">Cancella tutto</button>
+  </div>
+</dialog>

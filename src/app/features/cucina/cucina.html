@@ -1,0 +1,42 @@
+<div class="cucina" [class.cuoci]="!finito() && passo().fase === 'Cuoci'" [class.completa]="finito() || passo().fase === 'Completa'" (pointerdown)="tocca($event)" (pointerup)="sfoglia($event)">
+  <header>
+    <button type="button" class="tondo" (click)="esci()" aria-label="Esci dalla modalità cucina"><app-icona nome="chiudi" /></button>
+    <p class="spazio">{{ r().nome }}</p>
+    <button type="button" class="testuale" (click)="lista.showModal()">Ingredienti</button>
+  </header>
+  <div class="avanzamento" role="progressbar" aria-label="Passaggi" aria-valuemin="0" [attr.aria-valuemax]="passi().length" [attr.aria-valuenow]="n()">
+    @for (p of passi(); track $index) { <span [class.fatto]="$index < n()" [class.ora]="$index === n()"></span> }
+  </div>
+
+  @if (finito()) {
+    <section class="fine">
+      <app-piatto [ricetta]="r()" [vivo]="true" />
+      <h1>A tavola!</h1>
+      <p>{{ r().consiglio }}</p>
+    </section>
+  } @else {
+    @for (i of [n()]; track i) {
+      <section aria-live="polite" [class.torna]="verso() < 0">
+        <div class="scena">
+          @if (apparecchio(); as a) { <app-metodo [metodo]="a" [acceso]="true" /> } @else { <app-piatto [ricetta]="r()" [vivo]="passo().fase === 'Completa'" /> }
+        </div>
+        <p class="fase"><strong>{{ passo().fase }}</strong> {{ n() + 1 }} di {{ passi().length }}</p>
+        <p class="testo">{{ passo().testo }}</p>
+        @if (passo().timer; as t) { <button type="button" class="bottone sveglia" (click)="avvia()"><app-icona nome="orologio" />Avvia timer da {{ durata(t) }}</button> }
+      </section>
+    }
+  }
+
+  <footer>
+    <button type="button" class="bottone" (click)="vai(-1)" [disabled]="n() === 0">Indietro</button>
+    @if (finito()) { <button type="button" class="bottone pieno" (click)="esci()">Chiudi</button> }
+    @else { <button type="button" class="bottone pieno" (click)="vai(1)">{{ n() === passi().length - 1 ? 'Fatto' : 'Avanti' }}</button> }
+  </footer>
+</div>
+
+<dialog #lista aria-labelledby="t-ing">
+  <div class="riga"><h2 id="t-ing" class="spazio">Ingredienti</h2><button type="button" class="tondo" (click)="lista.close()" aria-label="Chiudi"><app-icona nome="chiudi" /></button></div>
+  <ul>
+    @for (v of voci(); track v.id) { <li><span>{{ v.nome }} <span class="tenue">{{ v.nota }}</span></span><strong>{{ v.dose }}</strong></li> }
+  </ul>
+</dialog>

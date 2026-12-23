@@ -1,0 +1,75 @@
+<div class="pagina stretta">
+  <h1 [class.sola]="!giorni().length">Lista della spesa</h1>
+
+  @if (fatta()) { <p class="nota bene">Spesa fatta. La prossima lista partirà dai pasti che restano.</p> }
+
+  @if (!giorni().length) {
+    <div class="vuota">
+      <svg viewBox="0 0 160 130" aria-hidden="true"><path d="M22 46H138L126 120H34Z" fill="#0b6b3c" /><path d="M46 46C46 6 114 6 114 46" fill="none" stroke="#10231a" stroke-width="7" stroke-linecap="round" /><path d="M54 62V104M80 62V104M106 62V104M31 82H130" stroke="#7fbf99" stroke-width="5" stroke-linecap="round" /></svg>
+      <h2>{{ fatta() ? 'Il cestino è a posto' : 'La lista si scrive da sola' }}</h2>
+      <p class="tenue">Scegli i pasti nel menù: qui trovi tutto quello che serve, diviso per reparto.</p>
+      <a class="bottone pieno" routerLink="/">Vai al menù</a>
+    </div>
+  } @else {
+    <div class="giorni" role="group" aria-label="Per quali giorni?">
+      @for (g of giorni(); track g) { <button type="button" class="scelta" [attr.aria-pressed]="scelti().includes(g)" (click)="giorno(g)">{{ giornoCorto(g) }}</button> }
+    </div>
+
+    @if (!scelti().length) { <p class="nota">Scegli almeno un giorno per vedere cosa comprare.</p> }
+    @else {
+      <div class="stato">
+        <p><strong>{{ presi() }}</strong> di {{ daPrendere().length }} nel carrello@if (presi() === daPrendere().length) {, tutto preso}</p>
+        <progress [max]="daPrendere().length || 1" [value]="presi()" aria-label="Prodotti presi"></progress>
+      </div>
+    }
+
+    @for (r of reparti(); track r.id) {
+      <section>
+        <h2>{{ r.nome }}</h2>
+        <ul>
+          @for (v of r.voci; track v.id) {
+            <li [class.preso]="preso(v)">
+              <label>
+                <input type="checkbox" [checked]="preso(v)" (change)="spunta(v)" />
+                <span class="casella"><app-icona nome="spunta" /></span>
+                <span class="spazio"><span class="nome">{{ v.ingrediente.nome }}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6C14 3 22 8 36 5S62 3 74 6S92 4 99 5" /></svg></span><span class="tenue piccolo">{{ v.facoltativo ? 'Facoltativo per ' : 'Per ' }}{{ v.piatti.join(', ') }}</span></span>
+                <strong>{{ quanto(v) }}</strong>
+              </label>
+              <details>
+                <summary [attr.aria-label]="'Altro su ' + v.ingrediente.nome"><app-icona nome="avanti" /></summary>
+                <div>
+                  @if (v.ingrediente.consiglio) { <p>{{ v.ingrediente.consiglio }}</p> }
+                  <button type="button" class="testuale" (click)="dispensa(v.id)"><app-icona nome="casa" />Ce l'ho sempre in casa</button>
+                </div>
+              </details>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (gia().length) {
+      <details class="gia">
+        <summary><app-icona nome="casa" /><span class="spazio">Già in casa: controlla che bastino</span>{{ gia().length }}</summary>
+        <ul>
+          @for (v of gia(); track v.id) {
+            <li><span class="spazio">{{ v.ingrediente.nome }} <span class="tenue">{{ quanto(v) }}</span></span><button type="button" class="testuale" (click)="dispensa(v.id)">Da comprare</button></li>
+          }
+        </ul>
+      </details>
+    }
+
+    @if (scelti().length) {
+      <button type="button" class="bottone pieno largo concludi" (click)="presi() < daPrendere().length ? conferma.showModal() : concludi()">Spesa fatta</button>
+    }
+  }
+</div>
+
+<dialog #conferma aria-labelledby="t-conf">
+  <h2 id="t-conf">{{ daPrendere().length - presi() === 1 ? 'Manca un prodotto' : 'Mancano ' + (daPrendere().length - presi()) + ' prodotti' }}</h2>
+  <p>Se chiudi ora la lista, i prodotti non spuntati spariscono.</p>
+  <div class="riga">
+    <button type="button" class="bottone spazio" (click)="conferma.close()">Continua la spesa</button>
+    <button type="button" class="bottone pieno spazio" (click)="conferma.close(); concludi()">Spesa fatta</button>
+  </div>
+</dialog>

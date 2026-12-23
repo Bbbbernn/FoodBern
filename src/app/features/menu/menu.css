@@ -1,0 +1,72 @@
+/* Un giorno alla volta: due campi pieni, verde a pranzo e rosso a cena. Finché mancano i piatti restano pallidi. */
+.home { display: flex; flex-direction: column; height: calc(100dvh - var(--barra) - var(--timer, 0px)); min-height: 500px; padding-top: env(safe-area-inset-top); }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 8px; text-align: center; }
+h1 { font-size: 1.7rem; }
+header p { margin-top: 3px; font-size: 0.88rem; line-height: 1.2; }
+
+.striscia { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; max-width: 640px; margin: 0 auto; padding: 0 8px 10px; }
+.striscia::before { content: ''; position: absolute; top: 19px; left: calc(8px + (100% - 16px) / 14 - 19px); width: 38px; height: 38px; border-radius: 50%; background: var(--inchiostro); transform: translateX(calc(var(--i) * (100cqw - 16px) / 7)); transition: transform 0.55s var(--molla); }
+.home { container-type: inline-size; }
+@media (min-width: 640px) { .striscia::before { transform: translateX(calc(var(--i) * 624px / 7)); } }
+.striscia button { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0; border: 0; background: none; font-size: 0.8rem; line-height: 17px; color: var(--tenue); }
+.striscia strong { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: condensed 720 1.25rem/1 var(--carattere); color: var(--inchiostro); font-variant-numeric: tabular-nums; transition: color 0.2s; }
+.striscia .oggi strong { box-shadow: inset 0 0 0 2px var(--inchiostro); }
+.striscia [aria-current] strong { color: #fff; }
+.punti { display: flex; gap: 3px; height: 7px; align-items: center; }
+.punti i { width: 7px; height: 7px; border-radius: 50%; background: var(--riga); transition: background-color 0.3s; }
+.punti .si { background: var(--verde); }
+.punti .si:last-child { background: var(--rosso); }
+.punti .fuori { background: var(--tenue); }
+
+.pista { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; }
+.pista::-webkit-scrollbar { display: none; }
+section { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.pasto { --campo: var(--verde); position: relative; flex: 1 1 0; min-height: 0; overflow: clip; container-type: size; background: var(--campo); color: #fff; }
+.pasto.sera { --campo: var(--rosso); }
+.prossimo { flex-grow: 1.35; }
+.muro { --lato: 48px; position: absolute; inset: 0 0 0 66%; }
+.apri { position: absolute; inset: 0; }
+.apri > app-piatto { --d: min(62cqw, 112cqh); position: absolute; width: var(--d); right: calc(var(--d) * -0.2); top: calc(50% - var(--d) / 2); }
+.apri > .lato { --d: min(25cqw, 46cqh); right: 10px; top: auto; bottom: 8px; }
+.testo { position: absolute; inset: 0 48% 0 0; display: flex; flex-direction: column; gap: 6px; padding: 16px 0 16px 20px; }
+.testo p { font-size: 0.95rem; line-height: 1.2; }
+.testo h2 { font-size: clamp(1.6rem, min(9.4cqw, 17cqh), 3.2rem); line-height: 0.96; text-wrap: wrap; }
+.testo .lungo { font-size: clamp(1.4rem, min(7.6cqw, 14cqh), 2.6rem); }
+.azioni { position: absolute; left: 20px; bottom: 16px; display: flex; gap: 8px; }
+.azioni .bottone { min-height: 46px; padding: 8px 20px; background: #fff; color: var(--campo); }
+.azioni .tondo { background: rgb(0 0 0 / 0.2); color: #fff; }
+
+/* Il piatto entra rotolando mentre si scorre da un giorno all'altro */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    section { view-timeline: --giorno inline; }
+    .apri > app-piatto, .coperto { animation: rotola linear both; animation-timeline: --giorno; }
+    @keyframes rotola { from { rotate: 110deg; } to { rotate: -110deg; } }
+  }
+}
+
+.vuoto { background: var(--verde-chiaro); color: var(--verde-scuro); }
+.vuoto.sera { background: var(--rosso-chiaro); color: #7d130c; }
+.coperto { --d: min(50cqw, 88cqh); position: absolute; right: calc(var(--d) * -0.12); top: calc(50% - var(--d) / 2); width: var(--d); height: var(--d); display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 calc(var(--d) * 0.07) #fff, inset 0 0 0 calc(var(--d) * 0.085) currentColor; }
+.coperto app-icona { width: 34%; height: 34%; }
+.vuoto:active .coperto { scale: 0.95; }
+
+.passato { flex-grow: 0.55; background: var(--marmo); color: var(--tenue); }
+.passato .muro { filter: grayscale(1); opacity: 0.12; }
+.passato app-piatto { opacity: 0.55; }
+
+.avanti { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 8px 16px 8px 20px; border: 0; background: var(--inchiostro); color: #fff; font: semi-condensed 680 1.1rem/1.1 var(--carattere); text-align: left; }
+.avanti app-icona { transition: transform 0.4s var(--molla); }
+.avanti:active app-icona { transform: translateX(6px); }
+
+@media (min-width: 860px) {
+  section { flex-direction: row; }
+  .pasto, .prossimo, .passato { flex-grow: 1; }
+}
+@media (max-height: 640px) {
+  .testo { padding-block: 12px; }
+  .azioni { bottom: 10px; }
+  .con { display: none; }
+}

@@ -1,0 +1,33 @@
+.pagina > .riga:first-child { margin-bottom: 16px; }
+.cerca { position: relative; display: block; margin: 16px 0 12px; }
+.cerca app-icona { position: absolute; left: 18px; top: 14px; color: var(--verde); }
+.cerca input { padding-left: 54px; font-size: 1.08rem; }
+.filtri { display: flex; gap: 8px; margin: 0 -20px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+.filtri .scelta { flex: none; }
+.conto { justify-content: space-between; margin: 10px 0; font-size: 0.96rem; }
+.conto label { min-height: 46px; cursor: pointer; }
+.conto input { position: absolute; opacity: 0; }
+.leva { position: relative; width: 44px; height: 26px; border-radius: 13px; background: #8a988f; transition: background-color 0.25s; }
+.leva::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.5s var(--molla); }
+input:checked + .leva { background: var(--verde); }
+input:checked + .leva::after { transform: translateX(18px); }
+input:focus-visible + .leva { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+
+/* Parete di mattonelle, senza fughe, da bordo a bordo */
+.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(168px, 45vw), 1fr)); margin: 0 -20px; }
+.griglia .nota { grid-column: 1 / -1; }
+.griglia a { content-visibility: auto; contain-intrinsic-size: 195px 270px; padding-bottom: 20px; }
+.tessera { --lato: 39px; padding: 7%; overflow: clip; }
+.tessera app-piatto { transition: transform 0.7s var(--molla); }
+.griglia a:active app-piatto { transform: rotate(24deg) scale(0.94); }
+@media (hover: hover) { .griglia a:hover app-piatto { transform: rotate(24deg); } }
+.griglia h3 { padding: 11px 14px 0 20px; }
+.griglia p { padding: 4px 14px 0 20px; }
+.no .tessera { filter: grayscale(1) opacity(0.5); }
+.mostra { margin-top: 14px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tessera app-piatto { animation: compare linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes compare { from { rotate: -70deg; scale: 0.72; } }
+  }
+}

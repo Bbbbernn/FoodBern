@@ -1,0 +1,49 @@
+.nota { margin-top: 16px; }
+.vuota { display: grid; justify-items: start; gap: 14px; padding: 44px 0; }
+.vuota svg { width: 170px; margin-bottom: 10px; }
+
+.giorni { display: flex; gap: 8px; margin: 16px -20px 0; padding: 0 20px 18px; overflow-x: auto; scrollbar-width: none; }
+.giorni .scelta { flex: none; }
+
+/* Il conto resta in vista mentre giri tra i reparti */
+.stato { position: sticky; top: 0; z-index: 3; margin: 0 -20px; padding: calc(12px + env(safe-area-inset-top)) 20px 28px; background: var(--verde); color: #fff; }
+.stato p { line-height: 1; }
+.stato strong { font: condensed 780 2.6rem/0.9 var(--carattere); font-variant-numeric: tabular-nums; }
+progress { position: absolute; inset: auto 20px 12px; display: block; width: calc(100% - 40px); height: 7px; border-radius: 4px; overflow: hidden; border: 0; appearance: none; background: var(--verde-scuro); }
+progress::-webkit-progress-bar { background: var(--verde-scuro); }
+progress::-webkit-progress-value { background: #fff; transition: inline-size 0.6s var(--rapida); }
+progress::-moz-progress-bar { background: #fff; }
+
+section { margin-top: 30px; }
+section h2 { padding-bottom: 10px; border-bottom: 2px solid var(--inchiostro); }
+section li { position: relative; border-bottom: 1px solid var(--riga); }
+label { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 10px 44px 10px 0; cursor: pointer; transition: opacity 0.3s; }
+label strong { font: condensed 720 1.2rem/1.05 var(--carattere); text-align: right; max-width: 36%; }
+label input { position: absolute; opacity: 0; }
+.casella { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--verde); color: #fff; transition: box-shadow 0.25s var(--rapida); }
+.casella app-icona { width: 22px; height: 22px; scale: 0; }
+label:active .casella { scale: 0.86; }
+label input:focus-visible + .casella { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+.nome { position: relative; display: block; width: fit-content; font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
+/* Riga tirata a mano */
+.nome svg { position: absolute; left: -4px; top: calc(50% - 5px); width: calc(100% + 8px); height: 10px; overflow: visible; clip-path: inset(-4px 102% -4px -4px); transition: clip-path 0.32s ease-out; }
+.nome path { fill: none; stroke: var(--rosso); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+label .piccolo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 2px; line-height: 1.25; }
+.preso .casella { box-shadow: inset 0 0 0 18px var(--verde); }
+.preso .casella app-icona { scale: 1; transition: scale 0.5s var(--molla); }
+.preso .nome svg { clip-path: inset(-4px); }
+.preso .nome, .preso label strong { color: var(--tenue); }
+
+section details > summary { position: absolute; top: 10px; right: -10px; display: grid; place-items: center; width: 46px; height: 46px; list-style: none; color: var(--tenue); cursor: pointer; }
+section summary::-webkit-details-marker { display: none; }
+section summary app-icona { transition: transform 0.45s var(--molla); }
+section [open] summary app-icona { transform: rotate(90deg); }
+section details > div { padding: 0 0 12px 48px; color: var(--verde); }
+
+.gia { margin: 34px -20px 0; padding: 0 20px; background: var(--marmo); }
+.gia summary { display: flex; align-items: center; gap: 10px; min-height: 62px; font-weight: 640; line-height: 1.25; cursor: pointer; }
+.gia li { display: flex; align-items: center; border-top: 1px solid var(--riga); line-height: 1.25; }
+.concludi { min-height: 60px; margin-top: 26px; }
+dialog { gap: 16px; }
+dialog[open] { display: grid; }
+dialog .bottone { padding-inline: 12px; }

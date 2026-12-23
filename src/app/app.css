@@ -1,0 +1,19 @@
+.avviso { padding: calc(12px + env(safe-area-inset-top)) 20px 12px; background: var(--rosso); color: #fff; }
+
+nav { --colonna: min(25vw, 140px); position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: center; height: var(--barra); padding-bottom: env(safe-area-inset-bottom); background: var(--bianco); box-shadow: 0 -1px 0 var(--riga); view-transition-name: barra; }
+nav::before { content: ''; position: absolute; top: 7px; left: calc(50% - 2 * var(--colonna) + var(--colonna) / 2 - 30px); width: 60px; height: 32px; border-radius: var(--tondo); background: var(--verde); transform: translateX(calc(var(--i) * var(--colonna))); transition: transform 0.6s var(--molla); }
+nav a { position: relative; width: var(--colonna); display: grid; justify-items: center; align-content: start; gap: 6px; padding-top: 11px; font-size: 0.8rem; font-weight: 600; line-height: 1.2; color: var(--tenue); }
+nav app-icona { width: 24px; height: 24px; transition: color 0.2s, scale 0.5s var(--molla); }
+nav a:active app-icona { scale: 0.8; }
+nav a.qui { color: var(--inchiostro); }
+nav a.qui app-icona { color: #fff; }
+
+main.con-timer { --timer: 64px; padding-bottom: 64px; }
+.timer { position: fixed; inset: auto 0 calc(96px + env(safe-area-inset-bottom)); z-index: 11; display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; pointer-events: none; }
+.timer.alta { bottom: calc(var(--barra) + 8px); }
+.timer button { pointer-events: auto; display: flex; align-items: center; gap: 10px; min-height: 48px; max-width: 300px; padding: 6px 12px 6px 18px; border: 0; border-radius: var(--tondo); background: var(--inchiostro); color: #fff; animation: spunta 0.5s var(--molla); }
+.timer span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.92rem; }
+.timer strong { font: condensed 760 1.4rem/1 var(--carattere); font-variant-numeric: tabular-nums; }
+.timer .finito { background: var(--rosso); animation: suona 0.4s infinite alternate ease-in-out; }
+@keyframes spunta { from { transform: translateY(30px) scale(0.8); } }
+@keyframes suona { to { transform: scale(1.05); } }

@@ -1,0 +1,45 @@
+@if (passo() < 0) {
+  <section class="copertina">
+    <div class="muro" aria-hidden="true">
+      @for (colonna of muro; track $index; let c = $index) {
+        <div class="colonna" [style.--c]="c">
+          @for (r of colonna; track r.id; let i = $index) { <div [style.--n]="i"><app-piatto [ricetta]="r" /></div> }
+        </div>
+      }
+    </div>
+    <div class="invito">
+      <h1>FoodBern</h1>
+      <p>Pranzo e cena di tutta la settimana, con la spesa già scritta.</p>
+      <button type="button" class="bottone pieno largo" (click)="vai(0)">Cominciamo</button>
+    </div>
+  </section>
+} @else {
+  <section class="pagina stretta">
+    <div class="avanzamento" role="progressbar" aria-label="Domande" aria-valuemin="1" [attr.aria-valuemax]="passi.length" [attr.aria-valuenow]="passo() + 1">
+      @for (p of passi; track p.titolo; let i = $index) { <span [class.fatto]="i <= passo()"></span> }
+    </div>
+    <h1>{{ passi[passo()].titolo }}</h1>
+    <p class="tenue">{{ passi[passo()].testo }}</p>
+
+    <div class="corpo">
+      @switch (passo()) {
+        @case (0) {
+          <div class="tavola">
+            <div class="sedute">
+              @for (_ of [].constructor(archivio.pref().persone); track $index) { <span class="posto"><i></i></span> }
+            </div>
+            <app-contatore etichetta="persone a tavola" [valore]="archivio.pref().persone" (valoreChange)="archivio.aggiornaPref({ persone: $event })" />
+          </div>
+        }
+        @case (1) { <app-campo-esclusioni /> }
+        @case (2) { <app-campo-metodi /> }
+        @case (3) { <app-campo-cucine /> }
+        @case (4) { <app-campo-dispensa /> }
+      }
+    </div>
+  </section>
+  <div class="piede">
+    <button type="button" class="bottone" (click)="vai(passo() - 1)">Indietro</button>
+    <button type="button" class="bottone pieno spazio" [disabled]="bloccato()" (click)="vai(passo() + 1)">{{ bloccato() ? 'Scegline almeno uno' : passo() === passi.length - 1 ? 'Vai al menù' : 'Avanti' }}</button>
+  </div>
+}

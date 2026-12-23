@@ -1,0 +1,94 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/*
+ * Tutto lo stile parte da qui: cambia questi valori per dare un altro aspetto all'app.
+ * Due sole forme: la mattonella (angoli vivi) per i campi, il piatto (tondo) per tutto ciò che si tocca.
+ */
+:root {
+  --bianco: #ffffff;
+  --marmo: #eff3f0;
+  --riga: #d9e1db;
+  --inchiostro: #10231a;
+  --tenue: #526158;
+  /* Pranzo, conferme, azioni principali */
+  --verde: #0b6b3c;
+  --verde-scuro: #084a2a;
+  --verde-chiaro: #dceee2;
+  /* Cena, cotture, rifiuti */
+  --rosso: #d3271b;
+  --rosso-scuro: #a81a11;
+  --rosso-chiaro: #fce4df;
+
+  --carattere: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+  --tondo: 999px;
+  --barra: calc(66px + env(safe-area-inset-bottom));
+  --rapida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Molla: supera di poco l'arrivo e si assesta */
+  --molla: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bianco); color: var(--inchiostro); font: 400 1rem/1.45 var(--carattere); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+/* "condensed" tiene i nomi lunghi dei piatti in un corpo grande */
+h1, h2, h3 { margin: 0; font: condensed 760 1.5rem/1 var(--carattere); letter-spacing: -0.005em; text-wrap: balance; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button, a, summary, label { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bianco); }
+
+.pagina { display: block; max-width: 1080px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 20px calc(var(--barra) + 32px); }
+.stretta { max-width: 640px; }
+.tenue { color: var(--tenue); }
+.piccolo { font-size: 0.92rem; }
+.riga { display: flex; align-items: center; gap: 10px; }
+.spazio { flex: 1; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bottone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 22px; border: 0; border-radius: var(--tondo); background: var(--marmo); color: var(--inchiostro); font: semi-condensed 680 1.06rem/1.1 var(--carattere); text-align: center; transition: scale 0.5s var(--molla), background-color 0.2s; }
+.bottone:active, .tondo:active, .scelta:active { scale: 0.94; transition-duration: 0.08s; }
+.bottone.pieno { background: var(--verde); color: #fff; }
+.bottone.largo { width: 100%; }
+.bottone:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) {
+  .bottone:hover { background: var(--riga); }
+  .bottone.pieno:hover { background: var(--verde-scuro); }
+}
+.nudo { border: 0; background: none; padding: 0; text-align: left; }
+.testuale { min-height: 44px; border: 0; background: none; padding: 6px 4px; color: var(--verde); font-weight: 640; display: inline-flex; align-items: center; gap: 6px; }
+.tondo { display: inline-grid; place-items: center; width: 46px; height: 46px; flex: none; border: 0; border-radius: 50%; background: var(--marmo); color: var(--inchiostro); transition: scale 0.5s var(--molla); }
+
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+.scelta { min-height: 44px; padding: 8px 16px; border: 0; border-radius: var(--tondo); background: var(--marmo); font-weight: 520; transition: scale 0.5s var(--molla), background-color 0.2s, color 0.2s; }
+.scelta[aria-pressed='true'] { background: var(--verde); color: #fff; }
+.scelta.no[aria-pressed='true'] { background: var(--rosso); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.nota { padding: 14px 16px; background: var(--marmo); font-size: 0.98rem; }
+.nota.attenzione { background: var(--rosso-chiaro); color: #7d130c; }
+.nota.bene { background: var(--verde-chiaro); color: var(--verde-scuro); }
+.campo { width: 100%; min-height: 52px; padding: 10px 20px; border: 0; border-radius: var(--tondo); background: var(--marmo); }
+.campo::placeholder { color: var(--tenue); opacity: 1; }
+
+/* I dialoghi salgono dal basso, a portata di pollice */
+dialog { width: min(560px, 100%); max-width: none; max-height: 86dvh; margin: auto auto 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); border: 0; background: var(--bianco); color: inherit; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(8 40 24 / 0.6); }
+dialog[open] { animation: sali 0.38s var(--rapida); }
+dialog[open]::backdrop { animation: velo 0.25s ease-out; }
+@keyframes sali { from { transform: translateY(100%); } }
+@keyframes velo { from { opacity: 0; } }
+
+::view-transition-old(root) { animation: 0.12s ease-in both esci; }
+::view-transition-new(root) { animation: 0.26s var(--rapida) both entra; }
+@keyframes esci { to { opacity: 0; } }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+}

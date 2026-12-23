@@ -1,0 +1,25 @@
+@if (archivio.nonSalvato()) {
+  <p class="avviso" role="alert">Il telefono non permette di salvare i dati. Se sei in navigazione privata, apri FoodBern in una scheda normale.</p>
+}
+<main [class.con-timer]="timer.elenco().length"><router-outlet /></main>
+
+@if (timer.elenco().length) {
+  <div class="timer" [class.alta]="barra()" aria-live="polite">
+    @for (t of timer.elenco(); track t.id) {
+      <button type="button" [class.finito]="t.suonato" (click)="timer.togli(t.id)" [attr.aria-label]="(t.suonato ? 'Timer finito: ' : 'Ferma il timer: ') + t.nome">
+        <strong>{{ t.suonato ? 'Pronto!' : formato(t.restano) }}</strong>
+        <span>{{ t.nome }}</span>
+        <app-icona nome="chiudi" />
+      </button>
+    }
+  </div>
+}
+
+@if (barra()) {
+  <nav aria-label="Sezioni" [style.--i]="sezione()">
+    <a routerLink="/" routerLinkActive="qui" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }"><app-icona nome="menu" />Menù</a>
+    <a routerLink="/ricette" routerLinkActive="qui" ariaCurrentWhenActive="page"><app-icona nome="ricette" />Ricette</a>
+    <a routerLink="/spesa" routerLinkActive="qui" ariaCurrentWhenActive="page"><app-icona nome="spesa" />Spesa</a>
+    <a routerLink="/preferenze" routerLinkActive="qui" ariaCurrentWhenActive="page"><app-icona nome="preferenze" />Preferenze</a>
+  </nav>
+}

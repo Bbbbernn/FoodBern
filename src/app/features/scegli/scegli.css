@@ -1,0 +1,59 @@
+.scegli { --campo: var(--verde); display: flex; flex-direction: column; height: calc(100dvh - var(--timer, 0px)); min-height: 560px; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); overflow: clip; background: var(--campo); color: #fff; }
+.sera { --campo: var(--rosso); }
+
+header { display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px 14px; }
+header .tondo { background: rgb(0 0 0 / 0.2); color: #fff; }
+header p { font-size: 0.95rem; line-height: 1.2; }
+h1 { font-size: 2rem; }
+.conta { white-space: nowrap; align-self: end; }
+.conta strong { font: condensed 760 2rem/1 var(--carattere); }
+.ora { padding: 2px 20px 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Tre carte una sull'altra. --posto è la posizione nel mazzo, --x lo spostamento del dito. */
+.mazzo { position: relative; flex: 1; min-height: 0; width: min(100% - 40px, 440px); margin: 14px auto 30px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+article { position: absolute; inset: 0; z-index: calc(3 - var(--posto)); transform: translateY(calc(var(--posto) * 13px)) scale(calc(1 - var(--posto) * 0.055)); transform-origin: 50% 100%; transition: transform 0.6s var(--molla); }
+.cima { cursor: grab; will-change: transform; }
+.via { visibility: hidden; }
+.carta { height: 100%; display: flex; flex-direction: column; background: var(--bianco); border: 7px solid var(--bianco); border-bottom: 0; color: var(--inchiostro); animation: distribuisci 0.55s var(--rapida) backwards; animation-delay: calc((2 - var(--n)) * 80ms); }
+article:not(.cima) .carta { background: #cfdad3; border-color: #cfdad3; }
+@keyframes distribuisci { from { transform: translateY(110dvh) rotate(calc((var(--n) - 1) * 14deg)); } }
+
+.tessera { --lato: 52px; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; overflow: clip; }
+.tessera app-piatto { width: min(88cqw, 96cqh); pointer-events: none; }
+.testo { padding: 14px 12px 8px; }
+h2 { font-size: clamp(1.7rem, 8.4vw, 2.3rem); line-height: 0.98; }
+.testo p { margin-top: 6px; line-height: 1.35; }
+.dati { color: var(--tenue); }
+.dati strong { color: var(--inchiostro); }
+.testuale { padding-inline: 0; }
+.testuale app-icona { width: 1.2em; height: 1.2em; }
+
+.timbro { position: absolute; top: 18px; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; color: #fff; font: condensed 820 3.2rem/1 var(--carattere); box-shadow: 0 0 0 5px #fff; opacity: 0; pointer-events: none; }
+.timbro.si { left: 16px; background: var(--verde); rotate: -14deg; opacity: var(--si, 0); scale: calc(0.5 + 0.5 * var(--si, 0)); }
+.timbro.no { right: 16px; background: var(--rosso); rotate: 14deg; opacity: var(--nega, 0); scale: calc(0.5 + 0.5 * var(--nega, 0)); }
+
+.comandi { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 16px 6px; }
+.voto { display: grid; place-items: center; width: 68px; height: 68px; border: 0; border-radius: 50%; background: #fff; transition: scale 0.5s var(--molla); }
+.voto:active { scale: 0.86; transition-duration: 0.08s; }
+.voto app-icona { width: 34px; height: 34px; }
+.voto.no { color: var(--rosso); }
+.voto.si { color: var(--verde); }
+.trio { display: flex; }
+.trio button { width: 48px; height: 52px; padding: 0; border: 0; background: none; opacity: 0.7; transition: scale 0.5s var(--molla), opacity 0.2s; scale: 0.8; }
+.trio [aria-pressed='true'] { opacity: 1; scale: 1.12; }
+.trio .scartato { opacity: 0.3; }
+
+.niente { flex: 1; display: grid; align-content: center; justify-items: start; gap: 12px; padding: 20px; }
+.niente .bottone { background: #fff; }
+footer { display: flex; justify-content: center; gap: 4px; padding: 2px 10px 8px; }
+footer > * { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 6px; border: 0; background: none; color: #fff; font-size: 0.95rem; font-weight: 620; white-space: nowrap; }
+footer app-icona { width: 1.3em; height: 1.3em; }
+
+@media (max-height: 700px) {
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.6rem; }
+  .testo { padding: 10px 10px 2px; }
+  .testo p { margin-top: 4px; }
+  .voto { width: 58px; height: 58px; }
+  .mazzo { margin-block: 8px 28px; }
+}

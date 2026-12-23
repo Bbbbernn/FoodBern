@@ -1,0 +1,84 @@
+<article class="pagina stretta">
+  <button type="button" class="tondo torna" (click)="indietro()" aria-label="Indietro"><app-icona nome="indietro" /></button>
+  <div class="testata">
+    <div class="muro" [appMattonella]="r().cucina"></div>
+    <app-piatto [ricetta]="r()" [vivo]="true" />
+  </div>
+
+  @if (inMenu()) { <p class="tenue quando">{{ quando() }}</p> }
+  <h1>{{ r().nome }}</h1>
+  <p class="intro">{{ r().descrizione }}</p>
+  <p class="dati"><strong>{{ durata(cottura().minuti) }}</strong><span class="tenue">Cucina {{ cucine[r().cucina].toLowerCase() }}, difficoltà {{ difficolta[r().difficolta] }}@if (r().completo) {, piatto unico}</span></p>
+
+  @if (vietati().length) { <p class="nota attenzione">Contiene {{ vietati().join(', ') }}, che avete escluso.</p> }
+  @if (saltati().length) { <p class="nota">Da saltare per i vostri gusti: {{ saltati().join(', ') }}. Il piatto riesce lo stesso.</p> }
+  @if (altroPiatto(); as a) {
+    <a class="insieme" [routerLink]="['/ricette', a.id]" [queryParams]="{ data: data(), momento: momento() }"><app-piatto [ricetta]="a" /><span>Insieme a <strong>{{ a.nome }}</strong></span><app-icona nome="avanti" /></a>
+  }
+
+  @if (r().cotture[0].metodi.length) {
+    <section>
+      <h2>Come lo cucini?</h2>
+      <div class="cotture">
+        @for (x of cotture(); track x.c) {
+          <button type="button" [attr.aria-pressed]="cottura() === x.c" [class.manca]="!x.ok" (click)="cottura.set(x.c)">
+            <span class="disegni">@for (m of x.c.metodi; track m) { <app-metodo [metodo]="m" [acceso]="cottura() === x.c" /> }</span>
+            <strong>{{ nomeCottura(x.c.metodi) }}</strong>
+            <span class="tenue piccolo">{{ x.ok ? durata(x.c.minuti) : 'Vi manca' }}</span>
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  <section>
+    <div class="riga"><h2 class="spazio">Ingredienti per</h2><app-contatore etichetta="persone" [valore]="persone()" (valoreChange)="cambiaPersone($event)" /></div>
+    <ul class="ingredienti">
+      @for (v of voci(); track v.id) {
+        <li [class.via]="v.escluso">
+          <details>
+            <summary><span class="spazio">{{ v.nome }}@if (v.nota) { <span class="tenue"> {{ v.nota }}</span> }@if (v.facoltativo) { <span class="tenue"> (facoltativo)</span> }</span><strong>{{ v.dose }}</strong></summary>
+            @if (v.consiglio) { <p>{{ v.consiglio }}</p> }
+          </details>
+        </li>
+      }
+    </ul>
+    <p class="tenue piccolo">Tocca un ingrediente per sapere come sceglierlo.</p>
+    <p class="nota bene"><strong>Al supermercato.</strong> {{ r().spesa }}</p>
+  </section>
+
+  <section>
+    <h2>Preparazione</h2>
+    <ol class="passi">
+      @for (p of passi(); track $index) { <li><p>{{ p.testo }}@if (p.timer) { <span class="minuti"><app-icona nome="orologio" />{{ durata(p.timer) }}</span> }</p></li> }
+    </ol>
+    <div class="trucco"><h3>Il trucco</h3><p>{{ r().consiglio }}</p></div>
+  </section>
+
+  <div class="azioni">
+    @if (inMenu()) {
+      <a class="bottone" [routerLink]="['/scegli', data(), momento()]" [queryParams]="r().portata === 'contorno' ? { secondo: altroPiatto()?.id } : {}">Cambia piatto</a>
+      <a class="bottone pieno" [routerLink]="['/cucina', r().id]" [queryParams]="{ cottura: indiceCottura(), persone: persone() }">Cucina ora</a>
+    } @else if (data() && momento()) {
+      <button type="button" class="bottone pieno largo" (click)="scegli(data()!, momento()!, secondo())">Scegli per {{ quando() }}</button>
+    } @else {
+      <button type="button" class="bottone" (click)="posto.showModal()">Metti in menù</button>
+      <a class="bottone pieno" [routerLink]="['/cucina', r().id]" [queryParams]="{ cottura: indiceCottura(), persone: persone() }">Cucina ora</a>
+    }
+  </div>
+</article>
+
+<dialog #posto aria-labelledby="t-posto">
+  <div class="riga"><h2 id="t-posto" class="spazio">Quando lo mangiate?</h2><button type="button" class="tondo" (click)="posto.close()" aria-label="Chiudi"><app-icona nome="chiudi" /></button></div>
+  @if (r().portata === 'contorno') { <p class="tenue">I contorni si aggiungono ai pasti che hanno già un piatto.</p> }
+  @for (g of posti(); track g.data) {
+    <h3>{{ g.nome }}</h3>
+    <div class="slot">
+      @for (p of g.pasti; track p.momento) {
+        <button type="button" class="scelta" [disabled]="r().portata === 'contorno' && !p.secondo" (click)="posto.close(); scegli(g.data, p.momento, p.secondo?.id)">
+          <strong>{{ p.momento === 'pranzo' ? 'Pranzo' : 'Cena' }}</strong><span class="tenue piccolo">{{ p.ora ? (r().portata === 'contorno' ? 'Con ' : 'Al posto di ') + p.ora : 'Libero' }}</span>
+        </button>
+      }
+    </div>
+  }
+</dialog>

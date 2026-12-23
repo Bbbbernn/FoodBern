@@ -1,0 +1,63 @@
+<div class="home">
+  <header>
+    <button type="button" class="tondo" (click)="sposta(-1)" aria-label="Settimana precedente"><app-icona nome="indietro" /></button>
+    <div aria-live="polite">
+      <h1>{{ titolo() }}</h1>
+      <p class="tenue piccolo">{{ date() }}@if (esotici()) {, {{ esotici() === 1 ? 'un piatto' : esotici() + ' piatti' }} dal mondo}</p>
+    </div>
+    <button type="button" class="tondo" (click)="sposta(1)" aria-label="Settimana successiva"><app-icona nome="avanti" /></button>
+  </header>
+
+  <div class="striscia" role="group" aria-label="Giorni" [style.--i]="vista.giorno()">
+    @for (g of giorni(); track g.data; let i = $index) {
+      <button type="button" [class.oggi]="g.data === oggi" [attr.aria-current]="vista.giorno() === i ? 'date' : null" [attr.aria-label]="g.nome + ' ' + g.numero" (click)="vaiA(i)">
+        <span>{{ g.lettera }}</span><strong>{{ g.numero }}</strong>
+        <span class="punti">@for (p of g.pasti; track p.momento) { <i [class.si]="p.r" [class.fuori]="p.saltato"></i> }</span>
+      </button>
+    }
+  </div>
+
+  <div class="pista" #pista (scroll)="scorre()" tabindex="-1">
+    @for (g of giorni(); track g.data; let i = $index) {
+      <section [attr.aria-label]="g.nome" [attr.inert]="vista.giorno() === i ? null : ''">
+        @for (p of g.pasti; track p.momento) {
+          @if (p.r; as r) {
+            <article class="pasto" [class.sera]="p.momento === 'cena'" [class.passato]="p.passato" [class.prossimo]="p.prossimo">
+              <div class="muro" [appMattonella]="r.cucina" [tono]="p.momento === 'cena' ? 'rosso' : 'verde'"></div>
+              <a class="apri" [routerLink]="['/ricette', r.id]" [queryParams]="{ data: g.data, momento: p.momento }">
+                <app-piatto [ricetta]="r" [vivo]="p.prossimo" />
+                @if (p.contorno) { <app-piatto class="lato" [ricetta]="p.contorno" /> }
+                <div class="testo">
+                  <p>{{ g.nome }} a {{ p.momento }}, {{ tempo(r) }}</p>
+                  <h2 [class.lungo]="r.nome.length > 26">{{ r.nome }}</h2>
+                  @if (p.contorno) { <p class="con">con {{ p.contorno.nome }}</p> }
+                </div>
+              </a>
+              @if (!p.passato) {
+                <div class="azioni">
+                  @if (p.prossimo) { <a class="bottone" [routerLink]="['/cucina', r.id]" [queryParams]="{ persone: p.persone }">Cucina ora</a> }
+                  <a class="tondo" [routerLink]="['/scegli', g.data, p.momento]" [attr.aria-label]="'Cambia ' + p.momento + ' di ' + g.nome"><app-icona nome="cambia" /></a>
+                </div>
+              }
+            </article>
+          } @else if (p.passato) {
+            <div class="pasto passato vuoto"><div class="testo"><p>{{ g.nome }} a {{ p.momento }}</p><h2>{{ p.saltato ? 'Fuori casa' : 'Niente in menù' }}</h2></div></div>
+          } @else {
+            <a class="pasto vuoto" [class.sera]="p.momento === 'cena'" [routerLink]="['/scegli', g.data, p.momento]">
+              <span class="coperto"><app-icona [nome]="p.saltato ? 'salta' : 'piu'" /></span>
+              <div class="testo"><p>{{ g.nome }} a {{ p.momento }}</p><h2>{{ p.saltato ? 'Fuori casa' : p.momento === 'pranzo' ? 'Scegli il pranzo' : 'Scegli la cena' }}</h2></div>
+            </a>
+          }
+        }
+      </section>
+    }
+  </div>
+
+  @if (mancanti().length) {
+    <button type="button" class="avanti" (click)="componi()">
+      {{ mancanti().length === 14 ? 'Componi la settimana' : mancanti().length === 1 ? 'Scegli il pasto che manca' : 'Scegli i ' + mancanti().length + ' pasti che mancano' }}<app-icona nome="avanti" />
+    </button>
+  } @else if (spesaDaFare()) {
+    <a class="avanti" routerLink="/spesa">Vai alla lista della spesa<app-icona nome="avanti" /></a>
+  }
+</div>
